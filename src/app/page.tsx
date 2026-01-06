@@ -1,101 +1,295 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import React from "react";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { StreakCounter } from "@/components/streak-counter";
+import { mockProfile, getProblemsForReview, mockProblems } from "@/lib/mock-data";
+import { 
+  Zap, 
+  BookOpen, 
+  Trophy, 
+  ChevronRight, 
+  Sparkles,
+  Code2,
+  Brain,
+  Target
+} from "lucide-react";
+
+const fadeInUp = {
+  initial: { opacity: 0, y: 20 },
+  animate: { opacity: 1, y: 0 },
+};
+
+const stagger = {
+  animate: {
+    transition: {
+      staggerChildren: 0.1,
+    },
+  },
+};
+
+export default function HomePage() {
+  const problemsDue = getProblemsForReview();
+  const isLoggedIn = true; // Mock logged in state
+
+  if (!isLoggedIn) {
+    return <LandingPage />;
+  }
+
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="min-h-screen pb-20">
+      {/* Header */}
+      <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-xl safe-top">
+        <div className="flex items-center justify-between h-14 px-4 max-w-md mx-auto">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center">
+              <Zap className="w-5 h-5 text-white" />
+            </div>
+            <span className="font-bold text-lg gradient-text">AlgoFlash</span>
+          </div>
+          <StreakCounter count={mockProfile.streak_count} />
         </div>
+      </header>
+
+      <main className="px-4 py-6 max-w-md mx-auto">
+        <motion.div
+          initial="initial"
+          animate="animate"
+          variants={stagger}
+          className="space-y-6"
+        >
+          {/* Welcome section */}
+          <motion.div variants={fadeInUp} className="space-y-1">
+            <h1 className="text-2xl font-bold">
+              Welcome back, <span className="gradient-text">{mockProfile.username}</span>
+            </h1>
+            <p className="text-muted-foreground">
+              Ready to master some algorithms today?
+            </p>
+          </motion.div>
+
+          {/* Daily Deck Card */}
+          <motion.div variants={fadeInUp}>
+            <Link href="/study">
+              <div className="group relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-emerald-500/10 via-card to-cyan-500/10 p-6 hover:border-primary/50 transition-all duration-300">
+                {/* Glow effect */}
+                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                  <div className="absolute top-0 left-1/4 w-1/2 h-1/2 bg-emerald-500/20 blur-3xl" />
+                  <div className="absolute bottom-0 right-1/4 w-1/2 h-1/2 bg-cyan-500/20 blur-3xl" />
+                </div>
+
+                <div className="relative z-10">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center gap-3">
+                      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-emerald-500/25">
+                        <BookOpen className="w-6 h-6 text-white" />
+                      </div>
+                      <div>
+                        <h2 className="font-bold text-lg">Daily Deck</h2>
+                        <p className="text-sm text-muted-foreground">
+                          {problemsDue.length} cards due today
+                        </p>
+                      </div>
+                    </div>
+                    <ChevronRight className="w-5 h-5 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
+                  </div>
+
+                  <div className="flex gap-2">
+                    {problemsDue.slice(0, 3).map((problem) => (
+                      <Badge
+                        key={problem.id}
+                        variant={
+                          problem.difficulty === "Easy"
+                            ? "easy"
+                            : problem.difficulty === "Medium"
+                            ? "medium"
+                            : "hard"
+                        }
+                        className="text-xs"
+                      >
+                        {problem.title.split(" ").slice(0, 2).join(" ")}
+                      </Badge>
+                    ))}
+                    {problemsDue.length > 3 && (
+                      <Badge variant="outline" className="text-xs">
+                        +{problemsDue.length - 3} more
+                      </Badge>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </Link>
+          </motion.div>
+
+          {/* Stats Grid */}
+          <motion.div variants={fadeInUp} className="grid grid-cols-3 gap-3">
+            <div className="rounded-xl border border-border bg-card p-4 text-center">
+              <div className="text-2xl font-bold text-emerald-400">
+                {mockProblems.filter((p) => p.difficulty === "Easy").length}
+              </div>
+              <div className="text-xs text-muted-foreground">Easy</div>
+            </div>
+            <div className="rounded-xl border border-border bg-card p-4 text-center">
+              <div className="text-2xl font-bold text-amber-400">
+                {mockProblems.filter((p) => p.difficulty === "Medium").length}
+              </div>
+              <div className="text-xs text-muted-foreground">Medium</div>
+            </div>
+            <div className="rounded-xl border border-border bg-card p-4 text-center">
+              <div className="text-2xl font-bold text-red-400">
+                {mockProblems.filter((p) => p.difficulty === "Hard").length}
+              </div>
+              <div className="text-xs text-muted-foreground">Hard</div>
+            </div>
+          </motion.div>
+
+          {/* Quick Actions */}
+          <motion.div variants={fadeInUp} className="space-y-3">
+            <h3 className="text-sm font-medium text-muted-foreground">
+              Quick Actions
+            </h3>
+            <div className="grid grid-cols-2 gap-3">
+              <Link href="/library">
+                <div className="rounded-xl border border-border bg-card p-4 hover:border-primary/50 transition-colors">
+                  <Target className="w-6 h-6 text-purple-400 mb-2" />
+                  <div className="font-medium">Browse Library</div>
+                  <div className="text-xs text-muted-foreground">
+                    {mockProblems.length} problems
+                  </div>
+                </div>
+              </Link>
+              <Link href="/profile">
+                <div className="rounded-xl border border-border bg-card p-4 hover:border-primary/50 transition-colors">
+                  <Trophy className="w-6 h-6 text-amber-400 mb-2" />
+                  <div className="font-medium">Your Stats</div>
+                  <div className="text-xs text-muted-foreground">
+                    View progress
+                  </div>
+                </div>
+              </Link>
+            </div>
+          </motion.div>
+
+          {/* Pattern Categories */}
+          <motion.div variants={fadeInUp} className="space-y-3">
+            <h3 className="text-sm font-medium text-muted-foreground">
+              Popular Patterns
+            </h3>
+            <div className="flex flex-wrap gap-2">
+              {["Two Pointers", "Sliding Window", "BFS", "Dynamic Programming", "Hash Table", "Stack"].map(
+                (tag) => (
+                  <Link key={tag} href={`/library?tag=${tag}`}>
+                    <Badge
+                      variant="outline"
+                      className="hover:bg-primary/10 hover:border-primary/50 transition-colors cursor-pointer"
+                    >
+                      {tag}
+                    </Badge>
+                  </Link>
+                )
+              )}
+            </div>
+          </motion.div>
+        </motion.div>
       </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+    </div>
+  );
+}
+
+function LandingPage() {
+  return (
+    <div className="min-h-screen relative overflow-hidden">
+      {/* Background effects */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl" />
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl" />
+      </div>
+
+      <div className="relative z-10 max-w-md mx-auto px-4 py-16">
+        <motion.div
+          initial="initial"
+          animate="animate"
+          variants={stagger}
+          className="space-y-8 text-center"
         >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+          {/* Logo */}
+          <motion.div variants={fadeInUp} className="flex justify-center">
+            <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center shadow-2xl shadow-emerald-500/30 animate-float">
+              <Zap className="w-10 h-10 text-white" />
+            </div>
+          </motion.div>
+
+          {/* Title */}
+          <motion.div variants={fadeInUp} className="space-y-2">
+            <h1 className="text-4xl font-bold gradient-text">AlgoFlash</h1>
+            <p className="text-lg text-muted-foreground">
+              LeetCode Mastery in Your Pocket
+            </p>
+          </motion.div>
+
+          {/* Value props */}
+          <motion.div variants={fadeInUp} className="space-y-4 py-8">
+            <div className="flex items-center gap-4 text-left">
+              <div className="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center flex-shrink-0">
+                <Brain className="w-6 h-6 text-emerald-400" />
+              </div>
+              <div>
+                <div className="font-medium">Spaced Repetition</div>
+                <div className="text-sm text-muted-foreground">
+                  SM-2 algorithm for long-term retention
+                </div>
+              </div>
+            </div>
+            <div className="flex items-center gap-4 text-left">
+              <div className="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center flex-shrink-0">
+                <Code2 className="w-6 h-6 text-purple-400" />
+              </div>
+              <div>
+                <div className="font-medium">Pattern Recognition</div>
+                <div className="text-sm text-muted-foreground">
+                  Focus on core intuitions, not just syntax
+                </div>
+              </div>
+            </div>
+            <div className="flex items-center gap-4 text-left">
+              <div className="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center flex-shrink-0">
+                <Sparkles className="w-6 h-6 text-cyan-400" />
+              </div>
+              <div>
+                <div className="font-medium">AI Explanations</div>
+                <div className="text-sm text-muted-foreground">
+                  Get any code explained like you&apos;re 5
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* CTAs */}
+          <motion.div variants={fadeInUp} className="space-y-3">
+            <Link href="/login">
+              <Button variant="glow" size="xl" className="w-full">
+                Get Started
+              </Button>
+            </Link>
+            <Link href="/study">
+              <Button variant="outline" size="lg" className="w-full">
+                Try Demo
+              </Button>
+            </Link>
+          </motion.div>
+
+          {/* Install hint */}
+          <motion.div
+            variants={fadeInUp}
+            className="text-sm text-muted-foreground"
+          >
+            📱 Install as app for the best experience
+          </motion.div>
+        </motion.div>
+      </div>
     </div>
   );
 }

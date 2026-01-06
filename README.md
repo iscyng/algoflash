@@ -1,36 +1,113 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ⚡ AlgoFlash
 
-## Getting Started
+**LeetCode Mastery in Your Pocket** — A mobile-first flashcard app for mastering algorithms through spaced repetition.
 
-First, run the development server:
+![Next.js](https://img.shields.io/badge/Next.js-14-black?style=flat-square&logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=flat-square&logo=typescript)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38B2AC?style=flat-square&logo=tailwind-css)
+
+## 🚀 Quick Start
+
+### Prerequisites
+
+- **Node.js 18+** — [Download here](https://nodejs.org/)
+- **npm** (comes with Node.js)
+
+### Run the Demo
 
 ```bash
+# 1. Clone the repo
+git clone https://github.com/yourusername/algoflash.git
+cd algoflash
+
+# 2. Install dependencies
+npm install
+
+# 3. Start the dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open **http://localhost:3000** in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### View on Mobile
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+To test on your phone (same WiFi network):
 
-## Learn More
+```bash
+npm run dev -- -H 0.0.0.0
+```
 
-To learn more about Next.js, take a look at the following resources:
+Then open `http://YOUR_COMPUTER_IP:3000` on your phone.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Find your IP:
+- **Mac:** `ipconfig getifaddr en0`
+- **Windows:** `ipconfig` → look for IPv4 Address
+- **Linux:** `hostname -I`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📱 Features
 
-## Deploy on Vercel
+| Feature | Description |
+|---------|-------------|
+| **Daily Deck** | Tinder-style swipe interface for flashcard review |
+| **Spaced Repetition** | SM-2 algorithm schedules reviews for optimal retention |
+| **Flip Cards** | Front shows problem, back reveals solution + intuition |
+| **Multi-Language** | Solutions in Python, TypeScript, Java, C++ |
+| **Problem Library** | Search & filter by difficulty and pattern tags |
+| **Streak Tracker** | GitHub-style activity heatmap |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🗂️ Pages
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Route | Description |
+|-------|-------------|
+| `/` | Home dashboard |
+| `/study` | Daily Deck — swipe through due cards |
+| `/library` | Browse all problems |
+| `/library/[slug]` | Individual problem view |
+| `/profile` | Stats & settings |
+| `/login` | Auth page (demo mode) |
+
+## 🛠️ Tech Stack
+
+- **Framework:** Next.js 14 (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **Animations:** Framer Motion
+- **UI Components:** Radix UI
+- **Code Highlighting:** react-syntax-highlighter
+
+## 📁 Project Structure
+
+```
+src/
+├── app/                  # Pages (Next.js App Router)
+├── components/
+│   ├── ui/              # Base components (Button, Card, etc.)
+│   ├── flashcard.tsx    # Flip card component
+│   ├── swipe-deck.tsx   # Swipeable card stack
+│   └── ...
+└── lib/
+    ├── sm2.ts           # Spaced repetition algorithm
+    ├── mock-data.ts     # Sample problems (no backend needed)
+    └── utils.ts
+```
+
+## 🎯 Demo Data
+
+The app comes with **10 classic LeetCode problems** pre-loaded:
+
+- Two Sum
+- Valid Parentheses
+- Maximum Subarray
+- Merge Two Sorted Lists
+- Best Time to Buy and Sell Stock
+- Longest Substring Without Repeating Characters
+- Binary Tree Level Order Traversal
+- Climbing Stairs
+- Container With Most Water
+- LRU Cache
+
+No database setup required — everything runs locally with mock data.
+
+## 📄 License
+
+MIT
